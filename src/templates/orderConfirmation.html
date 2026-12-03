@@ -1,0 +1,49 @@
+<!-- src/templates/orderConfirmation.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; }
+    .header { background: #05505E; color: #fff; padding: 24px 32px; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .body { padding: 32px; }
+    .order-number { font-size: 18px; font-weight: 700; color: #05505E; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th { background: #f0f9fa; text-align: left; padding: 10px; font-size: 13px; color: #555; }
+    td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+    .total-row td { font-weight: 700; font-size: 15px; border-bottom: none; }
+    .cod-badge { display: inline-block; background: #A3F07A; color: #1a1a1a; padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 13px; margin: 12px 0; }
+    .footer { background: #f0f9fa; padding: 20px 32px; font-size: 12px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>{{storeName}} — Order Confirmed!</h1>
+    </div>
+    <div class="body">
+      <p>Hi <strong>{{customerName}}</strong>, thank you for your order!</p>
+      <p class="order-number">Order #{{orderNumber}}</p>
+      <div class="cod-badge">💵 Cash on Delivery</div>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          {{itemRows}}
+        </tbody>
+        <tr class="total-row">
+          <td colspan="2">Total</td>
+          <td>{{total}}</td>
+        </tr>
+      </table>
+      <p><strong>Shipping to:</strong><br/>{{shippingAddress}}</p>
+      <p>{{deliveryText}}</p>
+      <p>Please have the exact amount ready upon delivery.</p>
+    </div>
+    <div class="footer">© {{year}} {{storeName}}. All rights reserved.</div>
+  </div>
+</body>
+</html>

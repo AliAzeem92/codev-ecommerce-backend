@@ -1,0 +1,6 @@
+scripts
+uploads
+.env
+coverage
+*.log
+.DS_Store

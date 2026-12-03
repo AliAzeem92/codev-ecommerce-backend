@@ -1,0 +1,47 @@
+<!-- src/templates/newOrderAdmin.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; }
+    .header { background: #05505E; color: #fff; padding: 24px 32px; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .body { padding: 32px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th { background: #f0f9fa; text-align: left; padding: 10px; font-size: 13px; color: #555; }
+    td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+    .total-row td { font-weight: 700; font-size: 15px; border-bottom: none; }
+    .footer { background: #f0f9fa; padding: 20px 32px; font-size: 12px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🛒 New Order Received — #{{orderNumber}}</h1>
+    </div>
+    <div class="body">
+      <p><strong>Customer:</strong> {{customerName}}</p>
+      <p><strong>Email:</strong> {{customerEmail}}</p>
+      <p><strong>Phone:</strong> {{customerPhone}}</p>
+      <p><strong>Address:</strong> {{shippingAddress}}</p>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          {{itemRows}}
+        </tbody>
+        <tr class="total-row">
+          <td colspan="2">Total</td>
+          <td>{{total}}</td>
+        </tr>
+      </table>
+      <p><strong>Payment:</strong> Cash on Delivery</p>
+      {{#notes}}<p><strong>Notes:</strong> {{notes}}</p>{{/notes}}
+    </div>
+    <div class="footer">© {{year}} {{storeName}}</div>
+  </div>
+</body>
+</html>

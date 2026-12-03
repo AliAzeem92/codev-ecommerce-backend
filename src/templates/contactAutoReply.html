@@ -1,0 +1,28 @@
+<!-- src/templates/contactAutoReply.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; }
+    .header { background: #05505E; color: #fff; padding: 24px 32px; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .body { padding: 32px; }
+    .footer { background: #f0f9fa; padding: 20px 32px; font-size: 12px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>We received your message!</h1>
+    </div>
+    <div class="body">
+      <p>Hi <strong>{{name}}</strong>,</p>
+      <p>Thank you for contacting <strong>{{storeName}}</strong>. We've received your message about "<em>{{subject}}</em>" and will get back to you within 24–48 hours.</p>
+      <p>Our support team is available 24/7 to assist you.</p>
+    </div>
+    <div class="footer">© {{year}} {{storeName}}. All rights reserved.</div>
+  </div>
+</body>
+</html>
